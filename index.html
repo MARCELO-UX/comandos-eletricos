@@ -1,41 +1,222 @@
-from pathlib import Path
-import base64
-import fitz
-from bs4 import BeautifulSoup
 
-html_path = Path("/mnt/data/Plano_Ensino_Comandos_Eletricos_144h_SENAI_SP.html")
-pdf_path = Path("/mnt/data/arq_81_221108_4e633672-b0e8-4502-9096-172179043b17(3).pdf")
-out_path = Path("/mnt/data/Plano_Ensino_Comandos_Eletricos_144h_SENAI_SP_Responsivo.html")
+ <!DOCTYPE html>
 
-# Extrai a marca preferencial da página 5 do manual (índice 4)
-doc = fitz.open(pdf_path)
-page = doc[4]
-rect = page.rect
-# Recorte aproximado da marca central, preservando proporções e qualidade
-clip = fitz.Rect(rect.width * 0.34, rect.height * 0.34, rect.width * 0.86, rect.height * 0.61)
-pix = page.get_pixmap(matrix=fitz.Matrix(2.5, 2.5), clip=clip, alpha=False)
-logo_bytes = pix.tobytes("png")
-logo_data = "data:image/png;base64," + base64.b64encode(logo_bytes).decode("ascii")
+<html lang="pt-BR" xml:lang="pt-BR" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Plano de Ensino | Comandos Elétricos | 144 horas</title>
+<style>
+:root{
+  --senai-red:#e30613;
+  --senai-red-dark:#a9000a;
+  --senai-red-deep:#710008;
+  --senai-red-soft:#fff1f2;
+  --graphite:#252525;
+  --graphite-2:#363636;
+  --text:#2d3035;
+  --muted:#68707a;
+  --line:#dfe3e8;
+  --surface:#ffffff;
+  --surface-2:#f6f7f9;
+  --shadow-sm:0 4px 16px rgba(28,31,35,.08);
+  --shadow-md:0 14px 40px rgba(28,31,35,.12);
+  --radius:14px;
+  --sidebar:330px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#edf0f3}
+body{
+  margin:0;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 100% 0,rgba(227,6,19,.05),transparent 34rem),
+    #edf0f3;
+  font-family:"Segoe UI",Arial,Helvetica,sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  text-rendering:optimizeLegibility;
+}
+a{color:var(--senai-red-dark);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--senai-red)}
 
-html = html_path.read_text(encoding="utf-8")
-soup = BeautifulSoup(html, "html.parser")
+/* Cabeçalho institucional */
+#title-block-header{
+  position:relative;
+  margin-left:var(--sidebar);
+  min-height:260px;
+  padding:42px clamp(28px,5vw,80px);
+  color:#fff;
+  overflow:hidden;
+  background:
+    linear-gradient(115deg,rgba(113,0,8,.98),rgba(227,6,19,.96) 64%,rgba(255,56,69,.94));
+  box-shadow:var(--shadow-md);
+}
+#title-block-header::before{
+  content:"";
+  position:absolute;
+  width:390px;height:390px;
+  right:-115px;top:-175px;
+  border:48px solid rgba(255,255,255,.09);
+  border-radius:50%;
+}
+#title-block-header::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;height:9px;
+  background:linear-gradient(90deg,#fff 0 12%,rgba(255,255,255,.18) 12% 100%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1120px;margin:0 auto}
+.brand-row{display:flex;align-items:center;gap:16px;margin-bottom:34px}
+.brand-mark{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:112px;height:54px;padding:0 18px;
+  border:3px solid #fff;
+  font-weight:900;font-style:italic;font-size:1.55rem;letter-spacing:-.04em;
+  background:rgba(255,255,255,.04)
+}
+.brand-unit{font-size:.83rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.92}
+#title-block-header .title{
+  max-width:900px;margin:0;
+  color:#fff;border:0;padding:0;
+  font-size:clamp(2rem,4vw,3.55rem);
+  line-height:1.04;letter-spacing:-.035em;
+}
+.hero-subtitle{margin:18px 0 0;max-width:780px;font-size:1.04rem;opacity:.94}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+.hero-meta span{
+  padding:8px 13px;border:1px solid rgba(255,255,255,.34);
+  background:rgba(255,255,255,.10);border-radius:999px;
+  font-size:.82rem;font-weight:700;backdrop-filter:blur(5px)
+}
 
-# Substitui a marca textual pela marca extraída do manual
-brand = soup.select_one(".brand-mark")
-if brand:
-    brand.clear()
-    img = soup.new_tag("img", src=logo_data, alt="SENAI")
-    img["class"] = "senai-logo"
-    brand.append(img)
+/* Navegação lateral */
+#TOC{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);
+  overflow-y:auto;padding:28px 22px 58px;
+  background:linear-gradient(180deg,#282828,#1e1e1e);
+  color:#fff;z-index:50;
+  box-shadow:5px 0 24px rgba(0,0,0,.20);
+  scrollbar-width:thin;scrollbar-color:#6d6d6d #252525;
+}
+#TOC::before{
+  content:"PLANO DE ENSINO";display:block;
+  margin-bottom:20px;padding:12px 4px 18px;
+  border-bottom:4px solid var(--senai-red);
+  color:#fff;font-size:.78rem;letter-spacing:.18em;font-weight:800
+}
+#TOC ul{list-style:none;padding-left:0;margin:0}
+#TOC ul ul{padding-left:13px;margin:6px 0 8px;border-left:1px solid rgba(255,255,255,.13)}
+#TOC li{margin:3px 0}
+#TOC a{
+  display:block;padding:7px 9px;border-radius:7px;
+  color:#eceff1;text-decoration:none;font-size:.88rem;line-height:1.3;
+  transition:background .18s ease,color .18s ease,transform .18s ease
+}
+#TOC ul ul a{font-size:.80rem;color:#bfc4c9}
+#TOC a:hover,#TOC a:focus{background:var(--senai-red);color:#fff;transform:translateX(2px);outline:none}
 
-# Adiciona uma indicação institucional coerente
-unit = soup.select_one(".brand-unit")
-if unit:
-    unit.string = "Departamento Regional de São Paulo"
+/* Conteúdo */
+body>:not(#TOC):not(#title-block-header):not(script):not(style):not(.mobile-menu):not(.back-top){
+  margin-left:calc(var(--sidebar) + 5vw);
+  margin-right:5vw;
+  max-width:1120px;
+}
+body>h1:first-of-type{margin-top:48px}
+h1,h2,h3,h4{color:var(--graphite);line-height:1.2;scroll-margin-top:30px}
+h1{
+  margin-top:3.6rem;padding:0 0 .7rem;
+  border-bottom:5px solid var(--senai-red);
+  font-size:2.05rem;letter-spacing:-.02em
+}
+h1::before{content:"";display:inline-block;width:13px;height:30px;margin-right:12px;vertical-align:-4px;background:var(--senai-red)}
+h2{
+  margin-top:2.55rem;padding:.78rem 1rem;
+  border-left:6px solid var(--senai-red);
+  background:linear-gradient(90deg,var(--senai-red-soft),transparent 86%);
+  font-size:1.47rem;border-radius:0 9px 9px 0
+}
+h3{margin-top:1.9rem;color:var(--senai-red-dark);font-size:1.18rem}
+h4{margin-top:1.45rem;font-size:1.03rem}
+p{margin:.78rem 0}
+strong{color:var(--graphite)}
+blockquote{
+  margin:1.35rem 0;padding:1.05rem 1.2rem;
+  border-left:6px solid var(--senai-red);
+  background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;
+  box-shadow:var(--shadow-sm)
+}
+ul,ol{padding-left:1.55rem}
+li{margin:.3rem 0}
+li::marker{color:var(--senai-red)}
 
-# CSS complementar, aplicado após o CSS existente
-style = soup.new_tag("style")
-style.string = r"""
+/* Tabelas */
+table{
+  width:100%;margin:1.5rem 0 2.2rem;border-collapse:separate;border-spacing:0;
+  overflow:hidden;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;box-shadow:var(--shadow-sm);font-size:.91rem
+}
+thead{background:linear-gradient(120deg,var(--senai-red-dark),var(--senai-red));color:#fff}
+th,td{padding:.68rem .72rem;text-align:left;vertical-align:top;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+tbody tr:last-child td{border-bottom:0}
+th{font-weight:750;letter-spacing:.01em}
+tbody tr:nth-child(even){background:#f7f8fa}
+tbody tr:hover{background:#fff1f2}
+
+hr{border:0;border-top:1px solid var(--line);margin:2.4rem 0}
+code{padding:.14rem .35rem;background:#eceff2;border-radius:4px;color:var(--senai-red-dark)}
+.page-break{break-before:page}
+.back-top{
+  position:fixed;right:24px;bottom:24px;z-index:60;
+  width:48px;height:48px;display:grid;place-items:center;
+  border-radius:10px;background:var(--senai-red);color:#fff;text-decoration:none;
+  box-shadow:0 10px 24px rgba(227,6,19,.34);font-size:1.25rem;font-weight:900
+}
+.back-top:hover{background:var(--senai-red-dark);color:#fff}
+.mobile-menu{display:none}
+
+/* Destaques automáticos para seções importantes */
+#ementa-do-curso + p,
+#objetivo-geral + p{
+  padding:1.2rem 1.3rem;background:#fff;border-top:4px solid var(--senai-red);
+  border-radius:var(--radius);box-shadow:var(--shadow-sm)
+}
+
+@media(max-width:900px){
+  :root{--sidebar:min(88vw,340px)}
+  #TOC{transform:translateX(-102%);transition:transform .25s ease}
+  body.nav-open #TOC{transform:translateX(0)}
+  #title-block-header{margin-left:0;min-height:300px;padding:82px 22px 38px}
+  .brand-row{margin-bottom:25px}.brand-mark{min-width:98px;height:48px;font-size:1.35rem}
+  body>:not(#TOC):not(#title-block-header):not(script):not(style):not(.mobile-menu):not(.back-top){margin-left:18px;margin-right:18px;max-width:none}
+  .mobile-menu{
+    display:block;position:fixed;top:15px;left:15px;z-index:70;
+    border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 13px;
+    background:#242424;color:#fff;font-weight:750;cursor:pointer;box-shadow:var(--shadow-sm)
+  }
+  table{display:block;overflow-x:auto;white-space:normal;border-radius:9px}
+  h1{font-size:1.75rem}h2{font-size:1.3rem}
+}
+
+@media print{
+  @page{size:A4;margin:16mm 14mm}
+  html,body{background:#fff;font-size:10.3pt}
+  #TOC,.mobile-menu,.back-top{display:none!important}
+  #title-block-header{margin:0;min-height:170px;padding:24mm 18mm;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #title-block-header::before{display:none}
+  .hero-meta{display:none}.brand-row{margin-bottom:18px}.hero-subtitle{font-size:10pt}
+  body>:not(script):not(style){margin-left:0!important;margin-right:0!important;max-width:none!important}
+  h1{break-before:page;color:#000;border-bottom-color:var(--senai-red);font-size:18pt}
+  h1:first-of-type{break-before:auto}
+  h2,h3{break-after:avoid}
+  table{box-shadow:none;break-inside:auto;font-size:8.5pt}
+  thead{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tr{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+</style><meta content="Plano de Ensino e Guia Metodológico da disciplina Comandos Elétricos – Desenvolvimento e Aplicação, com 144 horas e 36 encontros." name="description"/><style>
 /* =========================================================
    IDENTIDADE VISUAL SENAI-SP E RESPONSIVIDADE APRIMORADA
    Baseada no Manual de Identidade Visual, revisão 2021
@@ -400,36 +581,2575 @@ table,
     display:none !important;
   }
 }
-"""
-soup.head.append(style)
-
-# Link de acessibilidade no início do body
-skip = soup.new_tag("a", href="#ementa-do-curso")
-skip["class"] = "skip-link"
-skip.string = "Ir para o conteúdo"
-soup.body.insert(0, skip)
-
-# Envolve tabelas e adiciona rótulos para visualização em cartões no celular
-for table in soup.find_all("table"):
-    if table.parent and "table-scroll" not in (table.parent.get("class") or []):
-        wrapper = soup.new_tag("div")
-        wrapper["class"] = "table-scroll"
-        table.wrap(wrapper)
-
-    headers = [th.get_text(" ", strip=True) for th in table.select("thead th")]
-    if not headers:
-        first_row = table.find("tr")
-        if first_row:
-            headers = [cell.get_text(" ", strip=True) for cell in first_row.find_all(["th", "td"])]
-    for row in table.select("tbody tr"):
-        cells = row.find_all("td", recursive=False)
-        for idx, cell in enumerate(cells):
-            label = headers[idx] if idx < len(headers) else f"Campo {idx + 1}"
-            cell["data-label"] = label
-
-# JS adicional: fecha menu no clique e destaca a seção ativa
-script = soup.new_tag("script")
-script.string = r"""
+</style></head>
+<body><a class="skip-link" href="#ementa-do-curso">Ir para o conteúdo</a><button aria-label="Abrir ou fechar sumário" class="mobile-menu" type="button">☰ Sumário</button>
+<header id="title-block-header">
+<div class="hero-inner">
+<div class="brand-row">
+<div aria-label="SENAI São Paulo" class="brand-mark"><img alt="SENAI" class="senai-logo" src="data:image/png;base64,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"/></div>
+<div class="brand-unit">Departamento Regional de São Paulo</div>
+</div>
+<h1 class="title">Comandos Elétricos<br/>Desenvolvimento e Aplicação</h1>
+<p class="hero-subtitle">Plano de Ensino e Guia Metodológico do Professor</p>
+<div class="hero-meta">
+<span>144 horas</span>
+<span>12 semanas</span>
+<span>36 encontros</span>
+<span>Prática de bancada</span>
+<span>NR-10 e NR-12</span>
+</div>
+</div>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#folha-de-rosto" id="toc-folha-de-rosto">FOLHA DE
+ROSTO</a></li>
+<li><a href="#sumário" id="toc-sumário">SUMÁRIO</a></li>
+<li><a href="#ementa-do-curso" id="toc-ementa-do-curso">1. EMENTA DO
+CURSO</a></li>
+<li><a href="#objetivos" id="toc-objetivos">2. OBJETIVOS</a>
+<ul>
+<li><a href="#objetivo-geral" id="toc-objetivo-geral">2.1 Objetivo
+geral</a></li>
+<li><a href="#objetivos-específicos" id="toc-objetivos-específicos">2.2
+Objetivos específicos</a></li>
+</ul></li>
+<li><a href="#capacidades-técnicas" id="toc-capacidades-técnicas">3.
+CAPACIDADES TÉCNICAS</a></li>
+<li><a href="#metodologia-de-ensino" id="toc-metodologia-de-ensino">4.
+METODOLOGIA DE ENSINO</a>
+<ul>
+<li><a href="#distribuição-didática-recomendada-por-encontro" id="toc-distribuição-didática-recomendada-por-encontro">4.1 Distribuição
+didática recomendada por encontro</a></li>
+<li><a href="#estratégias-metodológicas" id="toc-estratégias-metodológicas">4.2 Estratégias
+metodológicas</a></li>
+<li><a href="#segurança-nas-práticas" id="toc-segurança-nas-práticas">4.3 Segurança nas práticas</a></li>
+</ul></li>
+<li><a href="#sistema-de-avaliação-da-aprendizagem" id="toc-sistema-de-avaliação-da-aprendizagem">5. SISTEMA DE AVALIAÇÃO DA
+APRENDIZAGEM</a>
+<ul>
+<li><a href="#composição-da-média-final" id="toc-composição-da-média-final">5.1 Composição da média
+final</a></li>
+<li><a href="#recuperação-da-aprendizagem" id="toc-recuperação-da-aprendizagem">5.2 Recuperação da
+aprendizagem</a></li>
+<li><a href="#rubrica-de-avaliação-de-bancada" id="toc-rubrica-de-avaliação-de-bancada">5.3 Rubrica de avaliação de
+bancada</a></li>
+</ul></li>
+<li><a href="#recursos-didáticos-e-bancadas" id="toc-recursos-didáticos-e-bancadas">6. RECURSOS DIDÁTICOS E
+BANCADAS</a>
+<ul>
+<li><a href="#recursos-audiovisuais-e-digitais" id="toc-recursos-audiovisuais-e-digitais">6.1 Recursos audiovisuais e
+digitais</a></li>
+<li><a href="#bancadas-e-equipamentos" id="toc-bancadas-e-equipamentos">6.2 Bancadas e equipamentos</a></li>
+<li><a href="#instrumentos" id="toc-instrumentos">6.3
+Instrumentos</a></li>
+<li><a href="#materiais-de-consumo" id="toc-materiais-de-consumo">6.4
+Materiais de consumo</a></li>
+</ul></li>
+<li><a href="#matriz-detalhada-aula-a-aula" id="toc-matriz-detalhada-aula-a-aula">7. MATRIZ DETALHADA AULA A
+AULA</a>
+<ul>
+<li><a href="#encontro-01-semana-1-segunda-feira" id="toc-encontro-01-semana-1-segunda-feira">Encontro 01 | Semana 1 |
+Segunda-feira</a></li>
+<li><a href="#encontro-02-semana-1-terça-feira" id="toc-encontro-02-semana-1-terça-feira">Encontro 02 | Semana 1 |
+Terça-feira</a></li>
+<li><a href="#encontro-03-semana-1-quarta-feira" id="toc-encontro-03-semana-1-quarta-feira">Encontro 03 | Semana 1 |
+Quarta-feira</a></li>
+<li><a href="#encontro-04-semana-2-segunda-feira" id="toc-encontro-04-semana-2-segunda-feira">Encontro 04 | Semana 2 |
+Segunda-feira</a></li>
+<li><a href="#encontro-05-semana-2-terça-feira" id="toc-encontro-05-semana-2-terça-feira">Encontro 05 | Semana 2 |
+Terça-feira</a></li>
+<li><a href="#encontro-06-semana-2-quarta-feira" id="toc-encontro-06-semana-2-quarta-feira">Encontro 06 | Semana 2 |
+Quarta-feira</a></li>
+<li><a href="#encontro-07-semana-3-segunda-feira" id="toc-encontro-07-semana-3-segunda-feira">Encontro 07 | Semana 3 |
+Segunda-feira</a></li>
+<li><a href="#encontro-08-semana-3-terça-feira" id="toc-encontro-08-semana-3-terça-feira">Encontro 08 | Semana 3 |
+Terça-feira</a></li>
+<li><a href="#encontro-09-semana-3-quarta-feira" id="toc-encontro-09-semana-3-quarta-feira">Encontro 09 | Semana 3 |
+Quarta-feira</a></li>
+<li><a href="#encontro-10-semana-4-segunda-feira" id="toc-encontro-10-semana-4-segunda-feira">Encontro 10 | Semana 4 |
+Segunda-feira</a></li>
+<li><a href="#encontro-11-semana-4-terça-feira" id="toc-encontro-11-semana-4-terça-feira">Encontro 11 | Semana 4 |
+Terça-feira</a></li>
+<li><a href="#encontro-12-semana-4-quarta-feira" id="toc-encontro-12-semana-4-quarta-feira">Encontro 12 | Semana 4 |
+Quarta-feira</a></li>
+<li><a href="#encontro-13-semana-5-segunda-feira" id="toc-encontro-13-semana-5-segunda-feira">Encontro 13 | Semana 5 |
+Segunda-feira</a></li>
+<li><a href="#encontro-14-semana-5-terça-feira" id="toc-encontro-14-semana-5-terça-feira">Encontro 14 | Semana 5 |
+Terça-feira</a></li>
+<li><a href="#encontro-15-semana-5-quarta-feira" id="toc-encontro-15-semana-5-quarta-feira">Encontro 15 | Semana 5 |
+Quarta-feira</a></li>
+<li><a href="#encontro-16-semana-6-segunda-feira" id="toc-encontro-16-semana-6-segunda-feira">Encontro 16 | Semana 6 |
+Segunda-feira</a></li>
+<li><a href="#encontro-17-semana-6-terça-feira" id="toc-encontro-17-semana-6-terça-feira">Encontro 17 | Semana 6 |
+Terça-feira</a></li>
+<li><a href="#encontro-18-semana-6-quarta-feira" id="toc-encontro-18-semana-6-quarta-feira">Encontro 18 | Semana 6 |
+Quarta-feira</a></li>
+<li><a href="#encontro-19-semana-7-segunda-feira" id="toc-encontro-19-semana-7-segunda-feira">Encontro 19 | Semana 7 |
+Segunda-feira</a></li>
+<li><a href="#encontro-20-semana-7-terça-feira" id="toc-encontro-20-semana-7-terça-feira">Encontro 20 | Semana 7 |
+Terça-feira</a></li>
+<li><a href="#encontro-21-semana-7-quarta-feira" id="toc-encontro-21-semana-7-quarta-feira">Encontro 21 | Semana 7 |
+Quarta-feira</a></li>
+<li><a href="#encontro-22-semana-8-segunda-feira" id="toc-encontro-22-semana-8-segunda-feira">Encontro 22 | Semana 8 |
+Segunda-feira</a></li>
+<li><a href="#encontro-23-semana-8-terça-feira" id="toc-encontro-23-semana-8-terça-feira">Encontro 23 | Semana 8 |
+Terça-feira</a></li>
+<li><a href="#encontro-24-semana-8-quarta-feira" id="toc-encontro-24-semana-8-quarta-feira">Encontro 24 | Semana 8 |
+Quarta-feira</a></li>
+<li><a href="#encontro-25-semana-9-segunda-feira" id="toc-encontro-25-semana-9-segunda-feira">Encontro 25 | Semana 9 |
+Segunda-feira</a></li>
+<li><a href="#encontro-26-semana-9-terça-feira" id="toc-encontro-26-semana-9-terça-feira">Encontro 26 | Semana 9 |
+Terça-feira</a></li>
+<li><a href="#encontro-27-semana-9-quarta-feira" id="toc-encontro-27-semana-9-quarta-feira">Encontro 27 | Semana 9 |
+Quarta-feira</a></li>
+<li><a href="#encontro-28-semana-10-segunda-feira" id="toc-encontro-28-semana-10-segunda-feira">Encontro 28 | Semana 10 |
+Segunda-feira</a></li>
+<li><a href="#encontro-29-semana-10-terça-feira" id="toc-encontro-29-semana-10-terça-feira">Encontro 29 | Semana 10 |
+Terça-feira</a></li>
+<li><a href="#encontro-30-semana-10-quarta-feira" id="toc-encontro-30-semana-10-quarta-feira">Encontro 30 | Semana 10 |
+Quarta-feira</a></li>
+<li><a href="#encontro-31-semana-11-segunda-feira" id="toc-encontro-31-semana-11-segunda-feira">Encontro 31 | Semana 11 |
+Segunda-feira</a></li>
+<li><a href="#encontro-32-semana-11-terça-feira" id="toc-encontro-32-semana-11-terça-feira">Encontro 32 | Semana 11 |
+Terça-feira</a></li>
+<li><a href="#encontro-33-semana-11-quarta-feira" id="toc-encontro-33-semana-11-quarta-feira">Encontro 33 | Semana 11 |
+Quarta-feira</a></li>
+<li><a href="#encontro-34-semana-12-segunda-feira" id="toc-encontro-34-semana-12-segunda-feira">Encontro 34 | Semana 12 |
+Segunda-feira</a></li>
+<li><a href="#encontro-35-semana-12-terça-feira" id="toc-encontro-35-semana-12-terça-feira">Encontro 35 | Semana 12 |
+Terça-feira</a></li>
+<li><a href="#encontro-36-semana-12-quarta-feira" id="toc-encontro-36-semana-12-quarta-feira">Encontro 36 | Semana 12 |
+Quarta-feira</a></li>
+</ul></li>
+<li><a href="#guia-do-projeto-integrador" id="toc-guia-do-projeto-integrador">8. GUIA DO PROJETO INTEGRADOR</a>
+<ul>
+<li><a href="#desafio-industrial" id="toc-desafio-industrial">8.1
+Desafio industrial</a></li>
+<li><a href="#entregáveis-obrigatórios" id="toc-entregáveis-obrigatórios">8.2 Entregáveis obrigatórios</a></li>
+<li><a href="#requisitos-técnicos-mínimos" id="toc-requisitos-técnicos-mínimos">8.3 Requisitos técnicos
+mínimos</a></li>
+<li><a href="#normas-e-documentos-aplicáveis" id="toc-normas-e-documentos-aplicáveis">8.4 Normas e documentos
+aplicáveis</a></li>
+<li><a href="#critérios-de-aceite" id="toc-critérios-de-aceite">8.5
+Critérios de aceite</a></li>
+</ul></li>
+<li><a href="#instrumentos-de-avaliação" id="toc-instrumentos-de-avaliação">9. INSTRUMENTOS DE AVALIAÇÃO</a>
+<ul>
+<li><a href="#avaliação-teórica-da-semana-2" id="toc-avaliação-teórica-da-semana-2">9.1 Avaliação teórica da Semana
+2</a></li>
+<li><a href="#avaliação-prática-de-instrumentação-da-semana-5" id="toc-avaliação-prática-de-instrumentação-da-semana-5">9.2 Avaliação
+prática de instrumentação da Semana 5</a></li>
+<li><a href="#avaliação-final-teórico-prática" id="toc-avaliação-final-teórico-prática">9.3 Avaliação final
+teórico-prática</a></li>
+<li><a href="#ficha-rápida-de-observação-prática" id="toc-ficha-rápida-de-observação-prática">9.4 Ficha rápida de
+observação prática</a></li>
+</ul></li>
+<li><a href="#referências-bibliográficas" id="toc-referências-bibliográficas">10. REFERÊNCIAS
+BIBLIOGRÁFICAS</a></li>
+<li><a href="#anexo-a.-checklist-de-liberação-da-bancada" id="toc-anexo-a.-checklist-de-liberação-da-bancada">ANEXO A. CHECKLIST
+DE LIBERAÇÃO DA BANCADA</a></li>
+</ul>
+</nav>
+<p><strong>PLANO DE ENSINO E GUIA METODOLÓGICO DO PROFESSOR</strong></p>
+<p><strong>COMANDOS ELÉTRICOS<br/>
+DESENVOLVIMENTO E APLICAÇÃO</strong></p>
+<p>Carga horária total: 144 horas<br/>
+12 semanas | 36 encontros de 4 horas<br/>
+Segunda, terça e quarta-feira</p>
+<p><strong>Elaboração: Marcelo Correia da Silva<br/>
+Engenheiro Eletricista</strong></p>
+<p><em>Material pedagógico de referência para Educação Profissional e
+Tecnológica</em></p>
+<h1 id="folha-de-rosto">FOLHA DE ROSTO</h1>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Disciplina</th>
+<th>Comandos Elétricos – Desenvolvimento e Aplicação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Disciplina">Carga horária</td>
+<td data-label="Comandos Elétricos – Desenvolvimento e Aplicação">144 horas-relógio</td>
+</tr>
+<tr class="even">
+<td data-label="Disciplina">Regime</td>
+<td data-label="Comandos Elétricos – Desenvolvimento e Aplicação">12 semanas, 3 encontros semanais, 4 horas por encontro</td>
+</tr>
+<tr class="odd">
+<td data-label="Disciplina">Total de encontros</td>
+<td data-label="Comandos Elétricos – Desenvolvimento e Aplicação">36</td>
+</tr>
+<tr class="even">
+<td data-label="Disciplina">Área tecnológica</td>
+<td data-label="Comandos Elétricos – Desenvolvimento e Aplicação">Eletrotécnica e Automação Industrial</td>
+</tr>
+<tr class="odd">
+<td data-label="Disciplina">Foco pedagógico</td>
+<td data-label="Comandos Elétricos – Desenvolvimento e Aplicação">Prática de bancada, resolução de problemas industriais, segurança e
+integração entre máquinas, comandos e acionamentos eletrônicos</td>
+</tr>
+<tr class="even">
+<td data-label="Disciplina">Normas centrais</td>
+<td data-label="Comandos Elétricos – Desenvolvimento e Aplicação">NR-10 e NR-12, além de procedimentos técnicos e instruções dos
+fabricantes</td>
+</tr>
+<tr class="odd">
+<td data-label="Disciplina">Público-alvo</td>
+<td data-label="Comandos Elétricos – Desenvolvimento e Aplicação">Estudantes de cursos técnicos, de qualificação e aperfeiçoamento em
+eletrotécnica, eletricidade industrial e automação</td>
+</tr>
+<tr class="even">
+<td data-label="Disciplina">Responsável</td>
+<td data-label="Comandos Elétricos – Desenvolvimento e Aplicação">Marcelo Correia da Silva</td>
+</tr>
+</tbody>
+</table></div>
+<p>Este documento organiza os conteúdos, as capacidades técnicas, os
+procedimentos didáticos, os instrumentos de avaliação e o projeto
+integrador da disciplina. O cronograma-base prevê 144 horas,
+distribuídas em 12 semanas e 36 encontros de quatro horas, com
+progressão dos fundamentos de magnetismo e máquinas elétricas até os
+sistemas de partida, soft-starters, inversores de frequência e
+manutenção.</p>
+<h1 id="sumário">SUMÁRIO</h1>
+<h1 id="ementa-do-curso">1. EMENTA DO CURSO</h1>
+<p>Fundamentos de magnetismo e eletromagnetismo aplicados às máquinas e
+aos comandos elétricos. Potência em corrente alternada e fator de
+potência. Transformadores monofásicos e trifásicos, ligações, relações
+de transformação, perdas, rendimento e ensaios. Máquinas elétricas
+estáticas e girantes, leitura de placas, identificação de terminais,
+características de motores monofásicos, trifásicos e de corrente
+contínua, ensaios de bobinas, carga e rotor bloqueado. Instrumentos de
+medição aplicados a sistemas eletromecânicos. Dispositivos de proteção,
+manobra, comando, sinalização, sensoriamento e segurança. Diagramas
+industriais de potência e comando. Desenvolvimento, dimensionamento,
+montagem, teste e manutenção de sistemas de partida direta, reversão,
+estrela-triângulo, série-paralelo e compensadora. Princípios,
+parametrização e aplicações de soft-starters e inversores de frequência.
+Projeto integrador com documentação, montagem, comissionamento, análise
+de falhas e critérios de segurança segundo NR-10 e NR-12.</p>
+<h1 id="objetivos">2. OBJETIVOS</h1>
+<h2 id="objetivo-geral">2.1 Objetivo geral</h2>
+<p>Desenvolver no estudante a capacidade de analisar, dimensionar,
+montar, testar e manter sistemas de partida e controle de motores
+elétricos, integrando conhecimentos de máquinas elétricas, componentes
+eletroeletrônicos, instrumentação, proteção, segurança e acionamentos
+eletrônicos, com atuação organizada, responsável e alinhada aos
+procedimentos técnicos, à NR-10 e à NR-12.</p>
+<h2 id="objetivos-específicos">2.2 Objetivos específicos</h2>
+<ul>
+<li><p>Interpretar os fenômenos de magnetismo, indução eletromagnética e
+potência em corrente alternada relacionados ao funcionamento de
+transformadores, motores e contatores.</p></li>
+<li><p>Analisar características construtivas, dados de placa, regimes de
+serviço, conjugado, escorregamento, grau de proteção e fator de serviço
+de máquinas elétricas.</p></li>
+<li><p>Identificar terminais e enrolamentos de transformadores e motores
+por meio de procedimentos de medição e ensaios seguros.</p></li>
+<li><p>Selecionar e testar dispositivos de proteção, manobra, comando,
+sinalização, sensoriamento e segurança.</p></li>
+<li><p>Desenvolver lógicas de comando com selo, intertravamento,
+temporização, reversão e sequenciamento.</p></li>
+<li><p>Dimensionar condutores, dispositivos de proteção, contatores,
+relés térmicos e métodos de partida conforme a aplicação.</p></li>
+<li><p>Montar circuitos de potência e comando a partir de diagramas
+técnicos normalizados.</p></li>
+<li><p>Realizar comissionamento, medições funcionais, diagnóstico de
+falhas e manutenção de sistemas de acionamento.</p></li>
+<li><p>Parametrizar soft-starters e inversores de frequência respeitando
+dados do motor e requisitos da máquina acionada.</p></li>
+<li><p>Adotar comportamento profissional baseado em segurança,
+organização, trabalho em equipe, rastreabilidade de medições,
+conservação de ferramentas e responsabilidade ambiental.</p></li>
+</ul>
+<h1 id="capacidades-técnicas">3. CAPACIDADES TÉCNICAS</h1>
+<p>1. Analisar as características construtivas e de funcionamento de
+máquinas elétricas estáticas e girantes de acordo com especificações
+técnicas.</p>
+<p>2. Realizar testes de funcionamento em máquinas elétricas estáticas e
+girantes, de acordo com normas e procedimentos técnicos e de segurança
+no trabalho.</p>
+<p>3. Realizar a identificação dos terminais de ligação de máquinas
+elétricas estáticas e girantes.</p>
+<p>4. Realizar testes de funcionamento de componentes eletroeletrônicos
+de comando.</p>
+<p>5. Desenvolver lógica de comando para partida e controle de motores
+elétricos.</p>
+<p>6. Dimensionar o sistema de partida e de controle de motores
+elétricos considerando a aplicação de uso, de acordo com as normas
+técnicas e de segurança.</p>
+<p>7. Montar sistemas de partida e controle de motores elétricos de
+acordo com documentação técnica.</p>
+<p>8. Realizar testes de funcionamento do sistema de partida e controle
+de motores elétricos.</p>
+<p>9. Executar manutenção de sistemas de partida e controle de motores
+elétricos.</p>
+<h1 id="metodologia-de-ensino">4. METODOLOGIA DE ENSINO</h1>
+<p>A metodologia adota a ação profissional como eixo do processo
+formativo. Cada conteúdo é introduzido por uma situação de trabalho,
+explorado por exposição dialogada e consolidado por demonstração,
+simulação, prática de bancada, análise de resultados e registro técnico.
+A aula de quatro horas é organizada, preferencialmente, em cinco
+momentos: acolhimento e verificação de segurança; problematização;
+fundamentação teórica; atividade prática; síntese e avaliação
+formativa.</p>
+<h2 id="distribuição-didática-recomendada-por-encontro">4.1 Distribuição
+didática recomendada por encontro</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Etapa</strong></th>
+<th><strong>Tempo de referência</strong></th>
+<th><strong>Finalidade</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Etapa">Abertura e segurança</td>
+<td data-label="Tempo de referência">20 min</td>
+<td data-label="Finalidade">Objetivos, riscos, EPIs, condições da bancada e conhecimentos
+prévios.</td>
+</tr>
+<tr class="even">
+<td data-label="Etapa">Problematização</td>
+<td data-label="Tempo de referência">30 min</td>
+<td data-label="Finalidade">Apresentação de situação real ou falha industrial.</td>
+</tr>
+<tr class="odd">
+<td data-label="Etapa">Fundamentação</td>
+<td data-label="Tempo de referência">70 min</td>
+<td data-label="Finalidade">Exposição dialogada, cálculos, leitura de diagramas e
+catálogos.</td>
+</tr>
+<tr class="even">
+<td data-label="Etapa">Prática orientada</td>
+<td data-label="Tempo de referência">100 min</td>
+<td data-label="Finalidade">Montagem, medição, parametrização ou ensaio.</td>
+</tr>
+<tr class="odd">
+<td data-label="Etapa">Síntese e avaliação</td>
+<td data-label="Tempo de referência">20 min</td>
+<td data-label="Finalidade">Checklist, registro, devolutiva e encaminhamentos.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="estratégias-metodológicas">4.2 Estratégias metodológicas</h2>
+<ul>
+<li><p>Aula expositiva dialogada com perguntas orientadoras e conexão
+contínua com situações de oficina e indústria.</p></li>
+<li><p>Demonstração técnica pelo docente antes de práticas que envolvam
+energização, partes móveis ou instrumentos especiais.</p></li>
+<li><p>Aprendizagem baseada em problemas para seleção de componentes,
+análise de falhas e definição do método de partida.</p></li>
+<li><p>Prática de bancada em duplas ou trios, com papéis rotativos de
+montador, inspetor de segurança e registrador técnico.</p></li>
+<li><p>Leitura orientada de catálogos, manuais, placas de identificação
+e diagramas industriais.</p></li>
+<li><p>Simulação prévia em CADe SIMU, Clic02, QElectroTech ou software
+equivalente, quando disponível.</p></li>
+<li><p>Rodízio por estações para instrumentos, sensores e dispositivos
+de segurança.</p></li>
+<li><p>Avaliação formativa contínua por observação, perguntas técnicas,
+checklists, relatórios curtos e correção comentada.</p></li>
+<li><p>Projeto integrador com desafio industrial, documentação,
+montagem, testes, apresentação e análise de riscos.</p></li>
+</ul>
+<h2 id="segurança-nas-práticas">4.3 Segurança nas práticas</h2>
+<ul>
+<li><p>Aplicar desenergização, impedimento de reenergização, constatação
+de ausência de tensão, aterramento temporário quando aplicável, proteção
+das partes energizadas e sinalização da área.</p></li>
+<li><p>Não permitir energização sem inspeção do professor e sem
+checklist assinado pela equipe.</p></li>
+<li><p>Utilizar tensão de comando reduzida sempre que a bancada
+permitir, mantendo separação funcional entre potência e
+comando.</p></li>
+<li><p>Controlar riscos mecânicos de acoplamentos, eixos e cargas
+girantes, utilizando proteções físicas e distância segura.</p></li>
+<li><p>Interromper imediatamente a prática diante de cheiro anormal,
+ruído excessivo, aquecimento, corrente acima do previsto ou atuação de
+proteção.</p></li>
+<li><p>Registrar medições com unidade, escala, condição de ensaio e
+identificação do instrumento.</p></li>
+</ul>
+<h1 id="sistema-de-avaliação-da-aprendizagem">5. SISTEMA DE AVALIAÇÃO DA
+APRENDIZAGEM</h1>
+<p>A avaliação é diagnóstica, formativa e somativa. A avaliação
+diagnóstica ocorre na primeira semana. A avaliação formativa acompanha
+todas as práticas. As avaliações somativas são distribuídas em quatro
+momentos, contemplando conhecimentos, desempenho prático, documentação,
+segurança e integração das capacidades.</p>
+<h2 id="composição-da-média-final">5.1 Composição da média final</h2>
+<p>MF = 0,20 × AT2 + 0,20 × API5 + 0,30 × PI12 + 0,30 × AFTP12</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>AT2</th>
+<th>Avaliação Teórica da Semana 2, peso 20%.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="AT2">API5</td>
+<td data-label="Avaliação Teórica da Semana 2, peso 20%.">Avaliação Prática de Instrumentação da Semana 5, peso 20%.</td>
+</tr>
+<tr class="even">
+<td data-label="AT2">PI12</td>
+<td data-label="Avaliação Teórica da Semana 2, peso 20%.">Projeto Integrador da Semana 12, peso 30%.</td>
+</tr>
+<tr class="odd">
+<td data-label="AT2">AFTP12</td>
+<td data-label="Avaliação Teórica da Semana 2, peso 20%.">Avaliação Final Teórico-Prática da Semana 12, peso 30%.</td>
+</tr>
+<tr class="even">
+<td data-label="AT2">Critério de aproveitamento</td>
+<td data-label="Avaliação Teórica da Semana 2, peso 20%.">Média final mínima definida pela instituição e frequência conforme
+regulamento vigente.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="recuperação-da-aprendizagem">5.2 Recuperação da
+aprendizagem</h2>
+<p>A recuperação ocorre de forma contínua, após cada evidência de
+dificuldade. O estudante recebe nova orientação, atividade dirigida,
+prática supervisionada ou reexecução parcial do procedimento. Quando a
+dificuldade envolver segurança, a retomada prática só ocorre após
+demonstração satisfatória do procedimento correto.</p>
+<h2 id="rubrica-de-avaliação-de-bancada">5.3 Rubrica de avaliação de
+bancada</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Critério</strong></th>
+<th><strong>Peso</strong></th>
+<th><strong>Evidência esperada</strong></th>
+<th><strong>Escala</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Critério">Segurança e conformidade</td>
+<td data-label="Peso">25%</td>
+<td data-label="Evidência esperada">Seleciona EPIs, verifica desenergização, inspeciona a bancada,
+identifica riscos e cumpre procedimentos.</td>
+<td data-label="Escala">0: não demonstrado | 1: insuficiente | 2: básico | 3: adequado | 4:
+autônomo</td>
+</tr>
+<tr class="even">
+<td data-label="Critério">Interpretação e planejamento</td>
+<td data-label="Peso">15%</td>
+<td data-label="Evidência esperada">Interpreta o diagrama, define sequência de trabalho e seleciona
+materiais.</td>
+<td data-label="Escala">0: não demonstrado | 1: insuficiente | 2: básico | 3: adequado | 4:
+autônomo</td>
+</tr>
+<tr class="odd">
+<td data-label="Critério">Montagem e acabamento</td>
+<td data-label="Peso">20%</td>
+<td data-label="Evidência esperada">Executa conexões corretas, identifica condutores, aplica torque e
+mantém organização.</td>
+<td data-label="Escala">0: não demonstrado | 1: insuficiente | 2: básico | 3: adequado | 4:
+autônomo</td>
+</tr>
+<tr class="even">
+<td data-label="Critério">Medição e testes</td>
+<td data-label="Peso">20%</td>
+<td data-label="Evidência esperada">Seleciona instrumento, escala e pontos de medição; registra e
+interpreta resultados.</td>
+<td data-label="Escala">0: não demonstrado | 1: insuficiente | 2: básico | 3: adequado | 4:
+autônomo</td>
+</tr>
+<tr class="odd">
+<td data-label="Critério">Diagnóstico e correção</td>
+<td data-label="Peso">10%</td>
+<td data-label="Evidência esperada">Localiza falhas de forma lógica e corrige sem improvisações
+inseguras.</td>
+<td data-label="Escala">0: não demonstrado | 1: insuficiente | 2: básico | 3: adequado | 4:
+autônomo</td>
+</tr>
+<tr class="even">
+<td data-label="Critério">Registro e comunicação</td>
+<td data-label="Peso">10%</td>
+<td data-label="Evidência esperada">Entrega checklist, relatório e explicação técnica clara.</td>
+<td data-label="Escala">0: não demonstrado | 1: insuficiente | 2: básico | 3: adequado | 4:
+autônomo</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="recursos-didáticos-e-bancadas">6. RECURSOS DIDÁTICOS E
+BANCADAS</h1>
+<h2 id="recursos-audiovisuais-e-digitais">6.1 Recursos audiovisuais e
+digitais</h2>
+<ul>
+<li><p>Projetor multimídia, quadro, computador do professor e acesso a
+catálogos técnicos.</p></li>
+<li><p>CADe SIMU para simulação de comandos eletromecânicos.</p></li>
+<li><p>Clic02 ou software equivalente para simulação de lógica de relés
+programáveis.</p></li>
+<li><p>QElectroTech para elaboração de esquemas elétricos.</p></li>
+<li><p>Planilha eletrônica para cálculos, registros de ensaio e
+gráficos.</p></li>
+<li><p>Manuais técnicos de motores, soft-starters e inversores de
+frequência.</p></li>
+</ul>
+<h2 id="bancadas-e-equipamentos">6.2 Bancadas e equipamentos</h2>
+<ul>
+<li><p>Bancadas didáticas com alimentação trifásica, proteção geral,
+emergência, bornes e tensão de comando.</p></li>
+<li><p>Transformadores monofásicos e trifásicos didáticos.</p></li>
+<li><p>Motores monofásicos, motores de indução trifásicos, motor de
+corrente contínua e cargas mecânicas protegidas.</p></li>
+<li><p>Contatores de potência e auxiliares, relés térmicos,
+temporizadores, relés de falta e sequência de fase, relés de subtensão e
+sobretensão.</p></li>
+<li><p>Chaves seccionadoras, fusíveis D e NH, minidisjuntores,
+disjuntores de caixa moldada e disjuntores-motor.</p></li>
+<li><p>Botões, chaves seletoras, sinalizadores, fins de curso, sensores
+indutivos, capacitivos, ópticos, ultrassônicos e de
+temperatura.</p></li>
+<li><p>Relés de segurança, cortina de luz, tapete, comando bimanual,
+sensores de segurança, botão de emergência monitorado e dispositivos de
+intertravamento.</p></li>
+<li><p>Soft-starter e inversor de frequência compatíveis com os motores
+didáticos.</p></li>
+<li><p>Osciloscópio isolado ou instrumento adequado para demonstrações
+de sinais em sensores, conforme condições de segurança.</p></li>
+</ul>
+<h2 id="instrumentos">6.3 Instrumentos</h2>
+<ul>
+<li><p>Multímetros categoria adequada, alicates amperímetros,
+megôhmetros, sequencímetros, wattímetros, cossifímetros, tacômetros e
+dinamômetros.</p></li>
+<li><p>Fonte variável ou autotransformador com proteção, quando
+necessário aos ensaios previstos.</p></li>
+<li><p>Ferramentas isoladas, torquímetro ou chave com controle de
+torque, alicates de corte, decapagem e crimpagem.</p></li>
+</ul>
+<h2 id="materiais-de-consumo">6.4 Materiais de consumo</h2>
+<ul>
+<li><p>Cabos flexíveis de diferentes seções e cores, terminais
+tubulares, olhais, garfos, conectores e abraçadeiras.</p></li>
+<li><p>Etiquetas, marcadores, trilho DIN, canaletas, parafusos, porcas,
+arruelas e suportes.</p></li>
+<li><p>Lâmpadas sinalizadoras, fusíveis de reposição e elementos de
+teste aprovados para a bancada.</p></li>
+<li><p>Folhas de diagrama, ordem de serviço, checklist, relatório de
+ensaio e ficha de manutenção.</p></li>
+</ul>
+<h1 id="matriz-detalhada-aula-a-aula">7. MATRIZ DETALHADA AULA A
+AULA</h1>
+<p>As datas deverão ser preenchidas pela unidade escolar conforme o
+calendário de oferta. A matriz preserva a sequência de 12 semanas, com
+encontros às segundas, terças e quartas-feiras.</p>
+<h2 id="encontro-01-semana-1-segunda-feira">Encontro 01 | Semana 1 |
+Segunda-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Introdução, segurança e fundamentos de magnetismo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Introdução, segurança e fundamentos de magnetismo">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Introdução, segurança e fundamentos de magnetismo">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Organização do curso e regras de laboratório</p></li>
+<li><p>Ímãs, polos, linhas de campo, fluxo e densidade de fluxo</p></li>
+<li><p>Eletroímã e aplicações em contatores e relés</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol type="1">
+<li><p>Realizar diálogo inicial sobre experiências dos estudantes e
+riscos elétricos.</p></li>
+<li><p>Demonstrar linhas de campo com limalha de ferro protegida e
+bússola.</p></li>
+<li><p>Montar eletroímã de baixa tensão e observar influência de espiras
+e corrente.</p></li>
+<li><p>Registrar observações e relacionar o fenômeno ao funcionamento de
+contatores.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-02-semana-1-terça-feira">Encontro 02 | Semana 1 |
+Terça-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Indução eletromagnética, bobinas e potência em CA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Indução eletromagnética, bobinas e potência em CA">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Indução eletromagnética, bobinas e potência em CA">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Lei de Faraday e Lenz</p></li>
+<li><p>Indutância e comportamento de bobinas</p></li>
+<li><p>Potências ativa, reativa e aparente</p></li>
+<li><p>Fator de potência e triângulo de potências</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="5" type="1">
+<li><p>Resolver cálculos orientados de P, Q, S e cos φ.</p></li>
+<li><p>Simular carga indutiva e observar alteração do fator de
+potência.</p></li>
+<li><p>Comparar corrente antes e depois de uma compensação
+simulada.</p></li>
+<li><p>Elaborar síntese relacionando potência reativa e
+dimensionamento.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-03-semana-1-quarta-feira">Encontro 03 | Semana 1 |
+Quarta-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>NR-10 e introdução aos transformadores</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="NR-10 e introdução aos transformadores">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="NR-10 e introdução aos transformadores">1, 2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Princípios de segurança da NR-10</p></li>
+<li><p>Riscos elétricos e medidas de controle</p></li>
+<li><p>Partes construtivas e tipos de transformadores</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="9" type="1">
+<li><p>Analisar uma situação de acidente e identificar causas e
+barreiras.</p></li>
+<li><p>Executar checklist de bancada desenergizada.</p></li>
+<li><p>Identificar núcleo, enrolamentos, placa, terminais e sistema de
+isolação de transformadores.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-04-semana-2-segunda-feira">Encontro 04 | Semana 2 |
+Segunda-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Transformadores: ligações e desempenho</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Transformadores: ligações e desempenho">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Transformadores: ligações e desempenho">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Relação de transformação</p></li>
+<li><p>Ligações mono e trifásicas</p></li>
+<li><p>Deslocamento de fase</p></li>
+<li><p>Perdas no cobre e no ferro</p></li>
+<li><p>Rendimento</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="12" type="1">
+<li><p>Conferir placa e tensões nominais.</p></li>
+<li><p>Realizar ligação segura de transformador monofásico.</p></li>
+<li><p>Medir tensões de primário e secundário em vazio.</p></li>
+<li><p>Calcular relação de transformação e erro percentual.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-05-semana-2-terça-feira">Encontro 05 | Semana 2 |
+Terça-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Ensaios de transformadores</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Ensaios de transformadores">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Ensaios de transformadores">2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Continuidade</p></li>
+<li><p>Resistência de isolação</p></li>
+<li><p>Tensão variável</p></li>
+<li><p>Critérios de aceitação</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="16" type="1">
+<li><p>Inspecionar visualmente o equipamento.</p></li>
+<li><p>Medir continuidade dos enrolamentos.</p></li>
+<li><p>Executar ensaio de isolação conforme orientação e tensão
+adequada.</p></li>
+<li><p>Aplicar tensão variável protegida e registrar respostas.</p></li>
+<li><p>Emitir laudo simplificado.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-06-semana-2-quarta-feira">Encontro 06 | Semana 2 |
+Quarta-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Polaridade de transformadores e avaliação teórica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Polaridade de transformadores e avaliação teórica">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Polaridade de transformadores e avaliação teórica">1, 2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Polaridade aditiva e subtrativa</p></li>
+<li><p>Marcação de terminais</p></li>
+<li><p>Revisão de transformadores</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="21" type="1">
+<li><p>Montar ensaio de polaridade com tensão reduzida.</p></li>
+<li><p>Medir tensões e classificar polaridade.</p></li>
+<li><p>Desenergizar e conferir conexões.</p></li>
+<li><p>Realizar avaliação escrita sobre semanas 1 e 2.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-07-semana-3-segunda-feira">Encontro 07 | Semana 3 |
+Segunda-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Motores elétricos: características de placa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Motores elétricos: características de placa">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Motores elétricos: características de placa">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Tensão nominal</p></li>
+<li><p>Corrente nominal e de partida</p></li>
+<li><p>Potência nominal</p></li>
+<li><p>Fator de potência</p></li>
+<li><p>Frequência e rendimento</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="25" type="1">
+<li><p>Distribuir placas e motores reais.</p></li>
+<li><p>Localizar dados e interpretar símbolos.</p></li>
+<li><p>Comparar motores de potências e tensões distintas.</p></li>
+<li><p>Preencher ficha técnica do motor.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-08-semana-3-terça-feira">Encontro 08 | Semana 3 |
+Terça-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Conjugado, fator de serviço, rotação e regime</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Conjugado, fator de serviço, rotação e regime">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Conjugado, fator de serviço, rotação e regime">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Conjugado e curva torque-velocidade</p></li>
+<li><p>Fator de serviço</p></li>
+<li><p>Rotação síncrona e nominal</p></li>
+<li><p>Escorregamento</p></li>
+<li><p>Grau IP e regime de serviço</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="29" type="1">
+<li><p>Consultar catálogo técnico.</p></li>
+<li><p>Calcular rotação síncrona e escorregamento.</p></li>
+<li><p>Selecionar motor para cenários de carga.</p></li>
+<li><p>Justificar escolha considerando IP e regime.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-09-semana-3-quarta-feira">Encontro 09 | Semana 3 |
+Quarta-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Motores monofásicos e trifásicos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Motores monofásicos e trifásicos">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Motores monofásicos e trifásicos">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Motor com capacitor de partida</p></li>
+<li><p>Motor com capacitor permanente e dois capacitores</p></li>
+<li><p>Motores síncronos e assíncronos</p></li>
+<li><p>Motor universal</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="33" type="1">
+<li><p>Identificar visualmente os tipos.</p></li>
+<li><p>Desmontar motor desenergizado seguindo sequência e
+organização.</p></li>
+<li><p>Reconhecer estator, rotor, enrolamentos, capacitor e chave
+centrífuga.</p></li>
+<li><p>Montar novamente e registrar componentes.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-10-semana-4-segunda-feira">Encontro 10 | Semana 4 |
+Segunda-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Motores CC e ligações estrela-triângulo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Motores CC e ligações estrela-triângulo">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Motores CC e ligações estrela-triângulo">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Motores CC série, paralelo e composto</p></li>
+<li><p>Caixa de ligação trifásica</p></li>
+<li><p>Estrela e triângulo</p></li>
+<li><p>Compatibilidade tensão de rede e placa</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="37" type="1">
+<li><p>Representar esquemas no quadro.</p></li>
+<li><p>Montar pontes de ligação em motor desenergizado.</p></li>
+<li><p>Verificar continuidade e correspondência dos terminais.</p></li>
+<li><p>Resolver situações de 220/380 V e 380/660 V.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-11-semana-4-terça-feira">Encontro 11 | Semana 4 |
+Terça-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Identificação de terminais de máquinas elétricas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Identificação de terminais de máquinas elétricas">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Identificação de terminais de máquinas elétricas">3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Marcação de terminais</p></li>
+<li><p>Métodos de identificação</p></li>
+<li><p>Rastreabilidade e etiquetagem</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="41" type="1">
+<li><p>Receber máquina com terminais sem identificação.</p></li>
+<li><p>Formar pares por continuidade.</p></li>
+<li><p>Identificar enrolamentos e registrar resistência.</p></li>
+<li><p>Etiquetar os terminais e validar por procedimento
+supervisionado.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-12-semana-4-quarta-feira">Encontro 12 | Semana 4 |
+Quarta-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Identificação de bobinas de motores</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Identificação de bobinas de motores">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Identificação de bobinas de motores">2, 4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Continuidade e resistência ôhmica</p></li>
+<li><p>Comparação entre fases</p></li>
+<li><p>Indícios de curto, abertura e assimetria</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="45" type="1">
+<li><p>Inspecionar motor.</p></li>
+<li><p>Medir resistências entre terminais com multímetro.</p></li>
+<li><p>Agrupar bobinas e comparar valores.</p></li>
+<li><p>Emitir diagnóstico preliminar e apontar limites do
+teste.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-13-semana-5-segunda-feira">Encontro 13 | Semana 5 |
+Segunda-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Ensaios de carga e rotor bloqueado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Ensaios de carga e rotor bloqueado">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Ensaios de carga e rotor bloqueado">2, 4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Condições de ensaio</p></li>
+<li><p>Corrente de partida</p></li>
+<li><p>Conjugado</p></li>
+<li><p>Riscos térmicos e mecânicos</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="49" type="1">
+<li><p>Revisar análise de risco.</p></li>
+<li><p>Preparar proteção e instrumentos.</p></li>
+<li><p>Executar ensaio breve de rotor bloqueado sob supervisão.</p></li>
+<li><p>Registrar corrente, tensão e tempo.</p></li>
+<li><p>Comparar com dados do fabricante e discutir aquecimento.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-14-semana-5-terça-feira">Encontro 14 | Semana 5 |
+Terça-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Tacômetro, dinamômetro, megôhmetro e wattímetro</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Tacômetro, dinamômetro, megôhmetro e wattímetro">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Tacômetro, dinamômetro, megôhmetro e wattímetro">2, 4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Princípios de medição</p></li>
+<li><p>Aplicação e conexão</p></li>
+<li><p>Erros e incerteza</p></li>
+<li><p>Categorias de segurança</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="54" type="1">
+<li><p>Realizar rodízio por estações.</p></li>
+<li><p>Medir rotação e potência.</p></li>
+<li><p>Aplicar carga com dinamômetro protegido.</p></li>
+<li><p>Medir isolação com motor desenergizado.</p></li>
+<li><p>Registrar e interpretar resultados.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-15-semana-5-quarta-feira">Encontro 15 | Semana 5 |
+Quarta-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Cossifímetro, multímetro, alicate e sequencímetro</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Cossifímetro, multímetro, alicate e sequencímetro">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Cossifímetro, multímetro, alicate e sequencímetro">2, 4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Medição de fator de potência</p></li>
+<li><p>Grandezas elétricas</p></li>
+<li><p>Sequência de fases</p></li>
+<li><p>Avaliação prática</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="59" type="1">
+<li><p>Executar quatro estações de medição.</p></li>
+<li><p>Selecionar escala e conexão.</p></li>
+<li><p>Identificar sequência de fases.</p></li>
+<li><p>Realizar avaliação prática individual com rubrica.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-16-semana-6-segunda-feira">Encontro 16 | Semana 6 |
+Segunda-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Seccionadoras e fusíveis D e NH</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Seccionadoras e fusíveis D e NH">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Seccionadoras e fusíveis D e NH">4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Função de seccionamento</p></li>
+<li><p>Características gG e aM</p></li>
+<li><p>Capacidade de interrupção</p></li>
+<li><p>Coordenação básica</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="63" type="1">
+<li><p>Manusear dispositivos desenergizados.</p></li>
+<li><p>Identificar partes e informações de placa.</p></li>
+<li><p>Comparar curvas e aplicações.</p></li>
+<li><p>Selecionar fusível para situações fornecidas.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-17-semana-6-terça-feira">Encontro 17 | Semana 6 |
+Terça-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Disjuntores industriais</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Disjuntores industriais">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Disjuntores industriais">4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Minidisjuntor</p></li>
+<li><p>Caixa moldada</p></li>
+<li><p>Disjuntor-motor</p></li>
+<li><p>Curvas e ajustes</p></li>
+<li><p>Capacidade de interrupção</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="67" type="1">
+<li><p>Consultar catálogos.</p></li>
+<li><p>Calcular corrente de projeto.</p></li>
+<li><p>Selecionar dispositivo para motor e circuito auxiliar.</p></li>
+<li><p>Justificar ajuste e coordenação.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-18-semana-6-quarta-feira">Encontro 18 | Semana 6 |
+Quarta-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Relés de proteção e seletividade</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Relés de proteção e seletividade">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Relés de proteção e seletividade">4, 6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Relé térmico</p></li>
+<li><p>Falta e sequência de fase</p></li>
+<li><p>Subtensão e sobretensão</p></li>
+<li><p>Seletividade</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="71" type="1">
+<li><p>Regular relé térmico conforme placa.</p></li>
+<li><p>Simular sobrecarga controlada.</p></li>
+<li><p>Simular falta e inversão de fase.</p></li>
+<li><p>Observar atuação e elaborar sequência de diagnóstico.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-19-semana-7-segunda-feira">Encontro 19 | Semana 7 |
+Segunda-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Cabos, conexões, terminais e conectores</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Cabos, conexões, terminais e conectores">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Cabos, conexões, terminais e conectores">4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Seção e identificação</p></li>
+<li><p>Decapagem</p></li>
+<li><p>Crimpagem</p></li>
+<li><p>Torque e inspeção</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="75" type="1">
+<li><p>Selecionar cabo e terminal.</p></li>
+<li><p>Cortar e decapar sem danificar condutor.</p></li>
+<li><p>Crimpar terminais tubulares, olhal e garfo.</p></li>
+<li><p>Realizar teste de tração e inspeção visual.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-20-semana-7-terça-feira">Encontro 20 | Semana 7 |
+Terça-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Botões, chaves e sinalizadores</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Botões, chaves e sinalizadores">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Botões, chaves e sinalizadores">4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Contatos NA e NF</p></li>
+<li><p>Cores e funções</p></li>
+<li><p>Chaves seletoras e fim de curso</p></li>
+<li><p>Sinalização</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="79" type="1">
+<li><p>Identificar componentes e simbologia.</p></li>
+<li><p>Testar contatos com multímetro.</p></li>
+<li><p>Montar circuito de sinalização simples.</p></li>
+<li><p>Relacionar cor, função e estado da máquina.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-21-semana-7-quarta-feira">Encontro 21 | Semana 7 |
+Quarta-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Contatores e categorias de utilização</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Contatores e categorias de utilização">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Contatores e categorias de utilização">4, 7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Contatores de potência e auxiliares</p></li>
+<li><p>Bobina e contatos</p></li>
+<li><p>Blocos aditivos</p></li>
+<li><p>AC-1, AC-3 e aplicações</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="83" type="1">
+<li><p>Inspecionar contator.</p></li>
+<li><p>Testar bobina e contatos.</p></li>
+<li><p>Montar comando de liga/desliga com selo.</p></li>
+<li><p>Medir tensão da bobina e validar desenergização.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-22-semana-8-segunda-feira">Encontro 22 | Semana 8 |
+Segunda-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Sensores industriais</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Sensores industriais">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Sensores industriais">4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Indutivo, capacitivo, óptico, ultrassônico e temperatura</p></li>
+<li><p>PNP/NPN e alimentação</p></li>
+<li><p>Distância sensora e histerese</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="87" type="1">
+<li><p>Realizar rodízio de sensores.</p></li>
+<li><p>Ajustar alvo e distância.</p></li>
+<li><p>Observar saída com instrumento apropriado.</p></li>
+<li><p>Comparar limitações e selecionar sensor para casos.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-23-semana-8-terça-feira">Encontro 23 | Semana 8 |
+Terça-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>SSR, controlador de temperatura e temporizadores</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="SSR, controlador de temperatura e temporizadores">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="SSR, controlador de temperatura e temporizadores">4, 5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Relé de estado sólido</p></li>
+<li><p>Controle de temperatura</p></li>
+<li><p>Temporização na energização e desenergização</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="91" type="1">
+<li><p>Ligar sensor e controlador em baixa tensão.</p></li>
+<li><p>Configurar setpoint e observar atuação.</p></li>
+<li><p>Programar temporizador em circuito de comando.</p></li>
+<li><p>Comparar relé eletromecânico e SSR.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-24-semana-8-quarta-feira">Encontro 24 | Semana 8 |
+Quarta-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Dispositivos de segurança</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Dispositivos de segurança">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Dispositivos de segurança">4, 6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Relé de segurança</p></li>
+<li><p>Movimento zero</p></li>
+<li><p>Comando bimanual</p></li>
+<li><p>Parada de emergência</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="95" type="1">
+<li><p>Analisar acidentes e falhas de projeto.</p></li>
+<li><p>Identificar arquitetura de dois canais.</p></li>
+<li><p>Simular emergência com bancada didática.</p></li>
+<li><p>Testar rearme manual e detecção de falhas.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-25-semana-9-segunda-feira">Encontro 25 | Semana 9 |
+Segunda-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Interfaces de segurança</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Interfaces de segurança">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Interfaces de segurança">4, 6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Cortina de luz</p></li>
+<li><p>Tapete de segurança</p></li>
+<li><p>Sensor codificado</p></li>
+<li><p>Distância e posicionamento</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="99" type="1">
+<li><p>Inspecionar instalação didática.</p></li>
+<li><p>Testar interrupção da cortina.</p></li>
+<li><p>Verificar resposta do relé de segurança.</p></li>
+<li><p>Analisar possibilidade de burla e medidas preventivas.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-26-semana-9-terça-feira">Encontro 26 | Semana 9 |
+Terça-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Emergência monitorada e blocos de segurança</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Emergência monitorada e blocos de segurança">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Emergência monitorada e blocos de segurança">4, 6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Botão monitorado</p></li>
+<li><p>Chaves eletromecânicas</p></li>
+<li><p>Válvulas e blocos de segurança</p></li>
+<li><p>Categorias de parada</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="103" type="1">
+<li><p>Montar circuito de parada monitorada.</p></li>
+<li><p>Simular abertura de canal e falha de contato.</p></li>
+<li><p>Testar parada, rearme e prevenção de partida inesperada.</p></li>
+<li><p>Registrar critérios de aceitação.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-27-semana-9-quarta-feira">Encontro 27 | Semana 9 |
+Quarta-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Diagramas elétricos industriais</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Diagramas elétricos industriais">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Diagramas elétricos industriais">5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Simbologia normalizada</p></li>
+<li><p>Diagrama unifilar e multifilar</p></li>
+<li><p>Diagrama de potência</p></li>
+<li><p>Referência cruzada</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="107" type="1">
+<li><p>Interpretar diagramas reais simplificados.</p></li>
+<li><p>Identificar alimentação, proteção, manobra e carga.</p></li>
+<li><p>Reconstruir sequência funcional.</p></li>
+<li><p>Elaborar lista de materiais.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-28-semana-10-segunda-feira">Encontro 28 | Semana 10 |
+Segunda-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Diagrama de comando e partida direta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Diagrama de comando e partida direta">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Diagrama de comando e partida direta">5, 6, 7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Circuito de potência e comando</p></li>
+<li><p>Selo</p></li>
+<li><p>Proteção e sinalização</p></li>
+<li><p>Sequência operacional</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="111" type="1">
+<li><p>Simular previamente o circuito.</p></li>
+<li><p>Montar potência e comando desenergizados.</p></li>
+<li><p>Executar inspeção cruzada.</p></li>
+<li><p>Energizar, testar partida, parada e sobrecarga.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-29-semana-10-terça-feira">Encontro 29 | Semana 10 |
+Terça-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Partida com reversão</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Partida com reversão">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Partida com reversão">5, 6, 7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Inversão de fases</p></li>
+<li><p>Intertravamento elétrico e mecânico</p></li>
+<li><p>Sinalização e parada</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="115" type="1">
+<li><p>Desenvolver lógica.</p></li>
+<li><p>Montar contatores de avanço e retorno.</p></li>
+<li><p>Testar intertravamentos antes da energização.</p></li>
+<li><p>Energizar e validar reversão com parada segura.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-30-semana-10-quarta-feira">Encontro 30 | Semana 10 |
+Quarta-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Partida estrela-triângulo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Partida estrela-triângulo">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Partida estrela-triângulo">5, 6, 7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Redução de corrente</p></li>
+<li><p>Três contatores</p></li>
+<li><p>Temporização</p></li>
+<li><p>Intertravamentos</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="119" type="1">
+<li><p>Analisar placa do motor.</p></li>
+<li><p>Desenvolver diagrama.</p></li>
+<li><p>Montar circuito e conferir terminais.</p></li>
+<li><p>Ajustar temporização e testar transição.</p></li>
+<li><p>Avaliar corrente e comportamento.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-31-semana-11-segunda-feira">Encontro 31 | Semana 11 |
+Segunda-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Partida série-paralelo e compensadora</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Partida série-paralelo e compensadora">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Partida série-paralelo e compensadora">5, 6, 7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Princípios e aplicações</p></li>
+<li><p>Sequência de contatores</p></li>
+<li><p>Autotransformador e derivações</p></li>
+<li><p>Limitações</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="124" type="1">
+<li><p>Comparar métodos de partida.</p></li>
+<li><p>Montar sistema didático disponível.</p></li>
+<li><p>Testar sequência sem carga e sob condição autorizada.</p></li>
+<li><p>Registrar vantagens, limitações e aplicações.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-32-semana-11-terça-feira">Encontro 32 | Semana 11 |
+Terça-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Soft-starter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Soft-starter">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Soft-starter">5, 6, 7, 8</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Controle por tiristores</p></li>
+<li><p>Rampas</p></li>
+<li><p>Limite de corrente</p></li>
+<li><p>Bypass</p></li>
+<li><p>Proteções</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="128" type="1">
+<li><p>Conferir dados do motor.</p></li>
+<li><p>Realizar ligações segundo manual.</p></li>
+<li><p>Inserir parâmetros básicos.</p></li>
+<li><p>Testar partida e parada suave.</p></li>
+<li><p>Registrar corrente e tempo.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-33-semana-11-quarta-feira">Encontro 33 | Semana 11 |
+Quarta-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Inversor de frequência</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Inversor de frequência">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Inversor de frequência">5, 6, 7, 8</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Retificador, barramento CC e inversor</p></li>
+<li><p>V/f</p></li>
+<li><p>Rampas e limites</p></li>
+<li><p>Entradas e comandos</p></li>
+<li><p>Aplicações</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="133" type="1">
+<li><p>Conferir compatibilidade motor-inversor.</p></li>
+<li><p>Parametrizar dados nominais.</p></li>
+<li><p>Configurar comando local.</p></li>
+<li><p>Variar frequência e observar rotação.</p></li>
+<li><p>Testar parada e reset de falha.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-34-semana-12-segunda-feira">Encontro 34 | Semana 12 |
+Segunda-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Projeto integrador: montagem e testes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Projeto integrador: montagem e testes">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Projeto integrador: montagem e testes">6, 7, 8</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Planejamento e documentação</p></li>
+<li><p>Dimensionamento</p></li>
+<li><p>Montagem</p></li>
+<li><p>Comissionamento</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="138" type="1">
+<li><p>Receber ordem de serviço do desafio.</p></li>
+<li><p>Finalizar diagramas e lista de materiais.</p></li>
+<li><p>Montar sistema em equipe.</p></li>
+<li><p>Executar inspeção, testes e registro de não
+conformidades.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-35-semana-12-terça-feira">Encontro 35 | Semana 12 |
+Terça-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Técnicas de manutenção</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Técnicas de manutenção">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Técnicas de manutenção">9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Corretiva, preventiva e preditiva</p></li>
+<li><p>Inspeção, limpeza, reaperto e medições</p></li>
+<li><p>Plano e histórico de manutenção</p></li>
+<li><p>Normas e segurança</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="142" type="1">
+<li><p>Analisar histórico de falhas.</p></li>
+<li><p>Elaborar plano preventivo.</p></li>
+<li><p>Definir periodicidade, itens e critérios.</p></li>
+<li><p>Executar diagnóstico de falha inserida pelo professor.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h2 id="encontro-36-semana-12-quarta-feira">Encontro 36 | Semana 12 |
+Quarta-feira</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema central</th>
+<th>Revisão, avaliação final e encerramento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Tema central">Data</td>
+<td data-label="Revisão, avaliação final e encerramento">____/____/________</td>
+</tr>
+<tr class="even">
+<td data-label="Tema central">Capacidade(s) técnica(s)</td>
+<td data-label="Revisão, avaliação final e encerramento">1 a 9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conteúdos específicos</strong></p>
+<ul>
+<li><p>Integração das capacidades 1 a 9</p></li>
+<li><p>Avaliação escrita</p></li>
+<li><p>Avaliação prática</p></li>
+<li><p>Apresentação do projeto</p></li>
+</ul>
+<p><strong>Roteiro da atividade prática ou experimento</strong></p>
+<ol start="146" type="1">
+<li><p>Realizar revisão orientada.</p></li>
+<li><p>Aplicar avaliação escrita.</p></li>
+<li><p>Executar tarefa prática individual.</p></li>
+<li><p>Apresentar projeto, evidências, resultados e melhorias.</p></li>
+<li><p>Consolidar devolutiva final.</p></li>
+</ol>
+<p><strong>Evidências de aprendizagem:</strong> participação técnica,
+checklist de segurança, registro de medições, diagrama ou ficha de
+atividade e demonstração prática compatível com as capacidades
+indicadas.</p>
+<p><strong>Orientação ao professor:</strong> realizar inspeção antes da
+energização, interromper a prática diante de condição insegura e
+promover devolutiva imediata sobre procedimento, resultado e
+documentação.</p>
+<h1 id="guia-do-projeto-integrador">8. GUIA DO PROJETO INTEGRADOR</h1>
+<h2 id="desafio-industrial">8.1 Desafio industrial</h2>
+<p>Uma unidade industrial necessita implantar um sistema para
+acionamento de uma esteira transportadora trifásica. A esteira deve
+operar com partida e parada local, sinalização de estados, proteção
+contra sobrecarga, parada de emergência monitorada e possibilidade de
+operação em dois sentidos para desobstrução e manutenção. O projeto deve
+considerar prevenção de partida inesperada, intertravamento,
+identificação dos componentes, documentação elétrica e procedimento de
+comissionamento. Conforme disponibilidade da unidade, a equipe poderá
+desenvolver uma versão com contatores ou uma versão com inversor de
+frequência, mantendo os requisitos de segurança.</p>
+<h2 id="entregáveis-obrigatórios">8.2 Entregáveis obrigatórios</h2>
+<ul>
+<li><p>Memorial descritivo da solução.</p></li>
+<li><p>Diagrama de potência e diagrama de comando.</p></li>
+<li><p>Lista de materiais com especificações básicas.</p></li>
+<li><p>Memória de dimensionamento das proteções, contatores, relé
+térmico e condutores da bancada.</p></li>
+<li><p>Análise preliminar de riscos e checklist de NR-10 e NR-12
+aplicável.</p></li>
+<li><p>Montagem identificada e organizada.</p></li>
+<li><p>Plano de testes e folha de resultados.</p></li>
+<li><p>Plano de manutenção preventiva.</p></li>
+<li><p>Apresentação técnica de 8 a 12 minutos.</p></li>
+</ul>
+<h2 id="requisitos-técnicos-mínimos">8.3 Requisitos técnicos
+mínimos</h2>
+<ul>
+<li><p>Proteção geral e proteção do motor adequadas à bancada.</p></li>
+<li><p>Comando de liga e desliga com retenção controlada e parada
+prioritária.</p></li>
+<li><p>Reversão com intertravamento elétrico e mecânico, quando
+aplicada.</p></li>
+<li><p>Parada de emergência monitorada, com rearme manual e sem
+religamento automático.</p></li>
+<li><p>Sinalização de equipamento pronto, motor ligado e falha ou
+sobrecarga.</p></li>
+<li><p>Identificação de condutores, bornes e componentes conforme
+diagrama.</p></li>
+<li><p>Ausência de partes energizadas acessíveis e proteção das partes
+móveis.</p></li>
+<li><p>Teste de continuidade, isolação quando aplicável, sequência de
+fases, corrente e funcionamento.</p></li>
+</ul>
+<h2 id="normas-e-documentos-aplicáveis">8.4 Normas e documentos
+aplicáveis</h2>
+<ul>
+<li><p>NR-10, com foco em medidas de controle, procedimentos,
+autorização, sinalização e segurança em serviços com
+eletricidade.</p></li>
+<li><p>NR-12, com foco em sistemas de segurança, parada de emergência,
+prevenção de partida inesperada e proteção contra riscos
+mecânicos.</p></li>
+<li><p>Manuais dos fabricantes dos componentes utilizados.</p></li>
+<li><p>Procedimentos internos da unidade escolar e documentação técnica
+da bancada.</p></li>
+</ul>
+<h2 id="critérios-de-aceite">8.5 Critérios de aceite</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Critério</strong></th>
+<th><strong>Evidência</strong></th>
+<th><strong>Peso</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Critério">Documentação</td>
+<td data-label="Evidência">Diagramas coerentes, lista de materiais e dimensionamento
+justificável.</td>
+<td data-label="Peso">15%</td>
+</tr>
+<tr class="even">
+<td data-label="Critério">Segurança</td>
+<td data-label="Evidência">Checklist completo, emergência funcional, ausência de energização
+indevida e proteções instaladas.</td>
+<td data-label="Peso">25%</td>
+</tr>
+<tr class="odd">
+<td data-label="Critério">Montagem</td>
+<td data-label="Evidência">Conexões firmes, identificação, organização e fidelidade ao
+diagrama.</td>
+<td data-label="Peso">20%</td>
+</tr>
+<tr class="even">
+<td data-label="Critério">Funcionamento</td>
+<td data-label="Evidência">Partida, parada, reversão ou controle de velocidade, sinalização e
+atuação das proteções.</td>
+<td data-label="Peso">20%</td>
+</tr>
+<tr class="odd">
+<td data-label="Critério">Testes</td>
+<td data-label="Evidência">Resultados registrados, falhas simuladas tratadas e critérios de
+aceitação atendidos.</td>
+<td data-label="Peso">10%</td>
+</tr>
+<tr class="even">
+<td data-label="Critério">Apresentação</td>
+<td data-label="Evidência">Explicação técnica clara, participação da equipe e defesa das
+decisões.</td>
+<td data-label="Peso">10%</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="instrumentos-de-avaliação">9. INSTRUMENTOS DE AVALIAÇÃO</h1>
+<h2 id="avaliação-teórica-da-semana-2">9.1 Avaliação teórica da Semana
+2</h2>
+<p>Instrumento escrito com questões objetivas e discursivas sobre
+magnetismo, indução, potência em corrente alternada, segurança e
+transformadores. Recomenda-se incluir interpretação de placa, cálculo de
+relação de transformação e análise de procedimento inseguro.</p>
+<h2 id="avaliação-prática-de-instrumentação-da-semana-5">9.2 Avaliação
+prática de instrumentação da Semana 5</h2>
+<p>Tarefa individual em estações. O estudante deve selecionar o
+instrumento, indicar a conexão, realizar a medição, registrar o valor e
+explicar seu significado. A avaliação utiliza a rubrica de bancada e
+contém pelo menos uma verificação de segurança antes da medição.</p>
+<h2 id="avaliação-final-teórico-prática">9.3 Avaliação final
+teórico-prática</h2>
+<p>Parte teórica com interpretação de diagramas, seleção de componentes,
+análise de falhas e fundamentos de acionamentos. Parte prática
+individual com montagem ou diagnóstico de um circuito de comando,
+aplicação de checklist, medição e correção de uma falha previamente
+inserida.</p>
+<h2 id="ficha-rápida-de-observação-prática">9.4 Ficha rápida de
+observação prática</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Item</strong></th>
+<th><strong>Atendeu</strong></th>
+<th><strong>Parcial</strong></th>
+<th><strong>Não atendeu</strong></th>
+<th><strong>Observação</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Item">Verificou condição segura da bancada</td>
+<td data-label="Atendeu">☐</td>
+<td data-label="Parcial">☐</td>
+<td data-label="Não atendeu">☐</td>
+<td data-label="Observação"></td>
+</tr>
+<tr class="even">
+<td data-label="Item">Interpretou corretamente o diagrama</td>
+<td data-label="Atendeu">☐</td>
+<td data-label="Parcial">☐</td>
+<td data-label="Não atendeu">☐</td>
+<td data-label="Observação"></td>
+</tr>
+<tr class="odd">
+<td data-label="Item">Selecionou componentes e instrumentos</td>
+<td data-label="Atendeu">☐</td>
+<td data-label="Parcial">☐</td>
+<td data-label="Não atendeu">☐</td>
+<td data-label="Observação"></td>
+</tr>
+<tr class="even">
+<td data-label="Item">Executou montagem sem improvisos</td>
+<td data-label="Atendeu">☐</td>
+<td data-label="Parcial">☐</td>
+<td data-label="Não atendeu">☐</td>
+<td data-label="Observação"></td>
+</tr>
+<tr class="odd">
+<td data-label="Item">Realizou testes na sequência correta</td>
+<td data-label="Atendeu">☐</td>
+<td data-label="Parcial">☐</td>
+<td data-label="Não atendeu">☐</td>
+<td data-label="Observação"></td>
+</tr>
+<tr class="even">
+<td data-label="Item">Registrou resultados e concluiu o diagnóstico</td>
+<td data-label="Atendeu">☐</td>
+<td data-label="Parcial">☐</td>
+<td data-label="Não atendeu">☐</td>
+<td data-label="Observação"></td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="referências-bibliográficas">10. REFERÊNCIAS BIBLIOGRÁFICAS</h1>
+<p>BRASIL. Ministério do Trabalho e Emprego. Norma Regulamentadora nº
+10: segurança em instalações e serviços em eletricidade. Brasília, DF:
+MTE, texto vigente.</p>
+<p>BRASIL. Ministério do Trabalho e Emprego. Norma Regulamentadora nº
+12: segurança no trabalho em máquinas e equipamentos. Brasília, DF: MTE,
+texto vigente.</p>
+<p>CAVALIN, Geraldo; CERVELIN, Severino. Instalações elétricas prediais.
+25. ed. São Paulo: Érica, 2018.</p>
+<p>CHAPMAN, Stephen J. Fundamentos de máquinas elétricas. 5. ed. Porto
+Alegre: AMGH, 2013.</p>
+<p>CREDER, Hélio. Instalações elétricas. 16. ed. Rio de Janeiro: LTC,
+2016.</p>
+<p>FILIPPO FILHO, Guilherme. Motores de indução. São Paulo: Érica,
+2000.</p>
+<p>FITZGERALD, A. E.; KINGSLEY, Charles; UMANS, Stephen D. Máquinas
+elétricas. 7. ed. Porto Alegre: AMGH; Bookman, 2014.</p>
+<p>FRANCHI, Claiton Moro. Acionamentos elétricos. 5. ed. São Paulo:
+Érica, 2018.</p>
+<p>FRANCHI, Claiton Moro. Inversores de frequência: teoria e aplicações.
+São Paulo: Érica, 2008.</p>
+<p>MAMEDE FILHO, João. Instalações elétricas industriais. 10. ed. Rio de
+Janeiro: LTC, 2023.</p>
+<p>NASCIMENTO, Geraldo Carvalho. Comandos elétricos: teoria e
+atividades. 2. ed. rev. São Paulo: Érica, 2018.</p>
+<p>SERVIÇO NACIONAL DE APRENDIZAGEM INDUSTRIAL. Departamento Regional de
+São Paulo. Comandos eletroeletrônicos: teoria. 1. ed. São Paulo:
+SENAI-SP Editora, 2016.</p>
+<p>SERVIÇO NACIONAL DE APRENDIZAGEM INDUSTRIAL. Departamento Regional de
+São Paulo. Máquinas elétricas e métodos de acionamentos. 1. ed. São
+Paulo: SENAI-SP Editora, 2018.</p>
+<p>WEG. Manuais técnicos de motores, soft-starters e inversores de
+frequência. Jaraguá do Sul: WEG, [s.d.].</p>
+<h1 id="anexo-a.-checklist-de-liberação-da-bancada">ANEXO A. CHECKLIST
+DE LIBERAÇÃO DA BANCADA</h1>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Verificação</strong></th>
+<th><strong>Equipe</strong></th>
+<th><strong>Professor</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Verificação">Diagrama disponível e conferido</td>
+<td data-label="Equipe">☐</td>
+<td data-label="Professor">☐</td>
+</tr>
+<tr class="even">
+<td data-label="Verificação">Alimentação geral desligada e bloqueada</td>
+<td data-label="Equipe">☐</td>
+<td data-label="Professor">☐</td>
+</tr>
+<tr class="odd">
+<td data-label="Verificação">Tensão de comando confirmada</td>
+<td data-label="Equipe">☐</td>
+<td data-label="Professor">☐</td>
+</tr>
+<tr class="even">
+<td data-label="Verificação">Proteções corretamente dimensionadas e instaladas</td>
+<td data-label="Equipe">☐</td>
+<td data-label="Professor">☐</td>
+</tr>
+<tr class="odd">
+<td data-label="Verificação">Contatores e relés compatíveis com a carga</td>
+<td data-label="Equipe">☐</td>
+<td data-label="Professor">☐</td>
+</tr>
+<tr class="even">
+<td data-label="Verificação">Conexões apertadas e sem cobre exposto</td>
+<td data-label="Equipe">☐</td>
+<td data-label="Professor">☐</td>
+</tr>
+<tr class="odd">
+<td data-label="Verificação">Condutores identificados</td>
+<td data-label="Equipe">☐</td>
+<td data-label="Professor">☐</td>
+</tr>
+<tr class="even">
+<td data-label="Verificação">Intertravamentos testados sem energia</td>
+<td data-label="Equipe">☐</td>
+<td data-label="Professor">☐</td>
+</tr>
+<tr class="odd">
+<td data-label="Verificação">Emergência e parada testadas</td>
+<td data-label="Equipe">☐</td>
+<td data-label="Professor">☐</td>
+</tr>
+<tr class="even">
+<td data-label="Verificação">Partes móveis protegidas</td>
+<td data-label="Equipe">☐</td>
+<td data-label="Professor">☐</td>
+</tr>
+<tr class="odd">
+<td data-label="Verificação">Instrumentos na escala e categoria adequadas</td>
+<td data-label="Equipe">☐</td>
+<td data-label="Professor">☐</td>
+</tr>
+<tr class="even">
+<td data-label="Verificação">Professor autorizou a energização</td>
+<td data-label="Equipe">☐</td>
+<td data-label="Professor">☐</td>
+</tr>
+</tbody>
+</table></div>
+<a aria-label="Voltar ao início" class="back-top" href="#">↑</a><script>
+const btn = document.querySelector('.mobile-menu');
+btn.addEventListener('click', () => document.body.classList.toggle('nav-open'));
+document.querySelectorAll('#TOC a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('nav-open')));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('nav-open'); });
+</script><script>
 document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
   const toc = document.getElementById("TOC");
@@ -478,9 +3198,5 @@ document.addEventListener("DOMContentLoaded", () => {
     sections.forEach(section => observer.observe(section));
   }
 });
-"""
-soup.body.append(script)
-
-out_path.write_text(str(soup), encoding="utf-8")
-print(f"Arquivo criado: {out_path}")
-print(f"Tamanho: {out_path.stat().st_size/1024:.1f} KB")
+</script></body>
+</html>
