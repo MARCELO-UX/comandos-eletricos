@@ -1,0 +1,486 @@
+from pathlib import Path
+import base64
+import fitz
+from bs4 import BeautifulSoup
+
+html_path = Path("/mnt/data/Plano_Ensino_Comandos_Eletricos_144h_SENAI_SP.html")
+pdf_path = Path("/mnt/data/arq_81_221108_4e633672-b0e8-4502-9096-172179043b17(3).pdf")
+out_path = Path("/mnt/data/Plano_Ensino_Comandos_Eletricos_144h_SENAI_SP_Responsivo.html")
+
+# Extrai a marca preferencial da página 5 do manual (índice 4)
+doc = fitz.open(pdf_path)
+page = doc[4]
+rect = page.rect
+# Recorte aproximado da marca central, preservando proporções e qualidade
+clip = fitz.Rect(rect.width * 0.34, rect.height * 0.34, rect.width * 0.86, rect.height * 0.61)
+pix = page.get_pixmap(matrix=fitz.Matrix(2.5, 2.5), clip=clip, alpha=False)
+logo_bytes = pix.tobytes("png")
+logo_data = "data:image/png;base64," + base64.b64encode(logo_bytes).decode("ascii")
+
+html = html_path.read_text(encoding="utf-8")
+soup = BeautifulSoup(html, "html.parser")
+
+# Substitui a marca textual pela marca extraída do manual
+brand = soup.select_one(".brand-mark")
+if brand:
+    brand.clear()
+    img = soup.new_tag("img", src=logo_data, alt="SENAI")
+    img["class"] = "senai-logo"
+    brand.append(img)
+
+# Adiciona uma indicação institucional coerente
+unit = soup.select_one(".brand-unit")
+if unit:
+    unit.string = "Departamento Regional de São Paulo"
+
+# CSS complementar, aplicado após o CSS existente
+style = soup.new_tag("style")
+style.string = r"""
+/* =========================================================
+   IDENTIDADE VISUAL SENAI-SP E RESPONSIVIDADE APRIMORADA
+   Baseada no Manual de Identidade Visual, revisão 2021
+   ========================================================= */
+
+:root{
+  --senai-red:#e30613;
+  --senai-red-variant:#9a1915;
+  --senai-red-deep:#681413;
+  --senai-black:#000000;
+  --senai-gray:#878787;
+  --senai-light:#f4f4f4;
+  --senai-white:#ffffff;
+  --content-width:1180px;
+}
+
+/* Fonte institucional indicada no manual */
+body, button, input, select, textarea{
+  font-family:Montserrat, "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+/* Acessibilidade e comportamento geral */
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  overflow-wrap:anywhere;
+}
+img, svg, video, canvas{
+  max-width:100%;
+  height:auto;
+}
+:focus-visible{
+  outline:3px solid #000;
+  outline-offset:3px;
+}
+.skip-link{
+  position:fixed;
+  top:8px;
+  left:50%;
+  z-index:9999;
+  transform:translate(-50%,-180%);
+  padding:10px 16px;
+  color:#fff;
+  background:#000;
+  border-radius:6px;
+  font-weight:700;
+  text-decoration:none;
+}
+.skip-link:focus{
+  transform:translate(-50%,0);
+}
+
+/* Marca: fundo branco, área de respiro e proporção preservada */
+.brand-mark{
+  min-width:0;
+  width:190px;
+  height:auto;
+  padding:12px 15px;
+  border:0;
+  background:#fff;
+  border-radius:0;
+}
+.senai-logo{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+.brand-unit{
+  max-width:330px;
+  line-height:1.35;
+}
+
+/* Cabeçalho mais próximo da linguagem do manual */
+#title-block-header{
+  background:
+    linear-gradient(110deg, var(--senai-red-deep) 0%, var(--senai-red-variant) 38%, var(--senai-red) 100%);
+}
+#title-block-header::after{
+  height:6px;
+  background:#fff;
+}
+#title-block-header .title{
+  max-width:980px;
+  font-weight:800;
+}
+.hero-subtitle{
+  max-width:900px;
+}
+.hero-meta span{
+  border-radius:3px;
+}
+
+/* Navegação */
+#TOC{
+  background:#000;
+}
+#TOC::before{
+  border-bottom-color:var(--senai-red);
+}
+#TOC a{
+  border-radius:2px;
+}
+#TOC a:hover,
+#TOC a:focus,
+#TOC a.active{
+  background:var(--senai-red);
+}
+
+/* Conteúdo e componentes */
+body > :not(#TOC):not(#title-block-header):not(script):not(style):not(.mobile-menu):not(.back-top):not(.skip-link){
+  max-width:var(--content-width);
+}
+h1{
+  border-bottom-color:var(--senai-red);
+}
+h1::before{
+  background:var(--senai-red);
+}
+h2{
+  border-left-color:var(--senai-red);
+  background:linear-gradient(90deg, rgba(227,6,19,.10), transparent 88%);
+}
+h3{
+  color:var(--senai-red-variant);
+}
+blockquote,
+#ementa-do-curso + p,
+#objetivo-geral + p{
+  border-color:var(--senai-red);
+}
+
+/* Tabelas adaptáveis */
+.table-scroll{
+  width:100%;
+  margin:1.5rem 0 2.2rem;
+  overflow-x:auto;
+  overflow-y:hidden;
+  border-radius:10px;
+  -webkit-overflow-scrolling:touch;
+  box-shadow:0 4px 16px rgba(0,0,0,.08);
+}
+.table-scroll table{
+  margin:0;
+  min-width:760px;
+  box-shadow:none;
+}
+table{
+  border-color:#d8d8d8;
+}
+thead{
+  background:var(--senai-red);
+}
+th{
+  color:#fff;
+}
+tbody tr:nth-child(even){
+  background:#f5f5f5;
+}
+
+/* Cartões e indicadores */
+.hero-meta span,
+blockquote,
+table,
+#ementa-do-curso + p,
+#objetivo-geral + p{
+  border-radius:4px;
+}
+
+/* Notebook e tablet */
+@media (max-width:1180px){
+  :root{
+    --sidebar:285px;
+  }
+  #title-block-header{
+    padding-left:clamp(26px,4vw,54px);
+    padding-right:clamp(26px,4vw,54px);
+  }
+  body > :not(#TOC):not(#title-block-header):not(script):not(style):not(.mobile-menu):not(.back-top):not(.skip-link){
+    margin-left:calc(var(--sidebar) + 3vw);
+    margin-right:3vw;
+  }
+}
+
+/* Tablet */
+@media (max-width:900px){
+  #title-block-header{
+    min-height:auto;
+    padding:78px 24px 38px;
+  }
+  .brand-row{
+    align-items:flex-start;
+  }
+  .brand-mark{
+    width:160px;
+  }
+  .hero-meta{
+    gap:8px;
+  }
+  .hero-meta span{
+    flex:1 1 180px;
+    text-align:center;
+  }
+  body > :not(#TOC):not(#title-block-header):not(script):not(style):not(.mobile-menu):not(.back-top):not(.skip-link){
+    margin-left:20px;
+    margin-right:20px;
+  }
+}
+
+/* Celular: leitura simples, menu acessível e tabelas em cartões */
+@media (max-width:680px){
+  body{
+    font-size:15px;
+    line-height:1.58;
+  }
+  #title-block-header{
+    padding:72px 18px 30px;
+  }
+  .brand-row{
+    display:grid;
+    gap:12px;
+  }
+  .brand-mark{
+    width:150px;
+    padding:9px 11px;
+  }
+  .brand-unit{
+    font-size:.74rem;
+    letter-spacing:.12em;
+  }
+  #title-block-header .title{
+    font-size:clamp(1.75rem,9vw,2.45rem);
+  }
+  .hero-subtitle{
+    font-size:.96rem;
+  }
+  .hero-meta{
+    display:grid;
+    grid-template-columns:1fr;
+  }
+  .hero-meta span{
+    text-align:left;
+  }
+  h1{
+    font-size:1.55rem;
+    margin-top:2.7rem;
+  }
+  h1::before{
+    width:8px;
+    height:24px;
+    margin-right:8px;
+  }
+  h2{
+    padding:.68rem .78rem;
+    font-size:1.2rem;
+  }
+  h3{
+    font-size:1.08rem;
+  }
+  body > :not(#TOC):not(#title-block-header):not(script):not(style):not(.mobile-menu):not(.back-top):not(.skip-link){
+    margin-left:14px;
+    margin-right:14px;
+  }
+  .mobile-menu{
+    left:10px;
+    top:10px;
+    min-height:44px;
+    padding:10px 12px;
+  }
+  .back-top{
+    right:12px;
+    bottom:12px;
+    width:44px;
+    height:44px;
+  }
+
+  /* Cada linha vira um cartão legível */
+  .table-scroll{
+    overflow:visible;
+    box-shadow:none;
+  }
+  .table-scroll table,
+  .table-scroll thead,
+  .table-scroll tbody,
+  .table-scroll th,
+  .table-scroll td,
+  .table-scroll tr{
+    display:block;
+    width:100%;
+    min-width:0;
+  }
+  .table-scroll thead{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
+  .table-scroll tbody{
+    display:grid;
+    gap:12px;
+  }
+  .table-scroll tr{
+    overflow:hidden;
+    border:1px solid #d9d9d9;
+    border-top:5px solid var(--senai-red);
+    border-radius:5px;
+    background:#fff !important;
+    box-shadow:0 3px 12px rgba(0,0,0,.07);
+  }
+  .table-scroll td{
+    display:grid;
+    grid-template-columns:minmax(105px, 40%) 1fr;
+    gap:10px;
+    padding:10px 12px;
+    border:0;
+    border-bottom:1px solid #ececec;
+    text-align:left;
+  }
+  .table-scroll td:last-child{
+    border-bottom:0;
+  }
+  .table-scroll td::before{
+    content:attr(data-label);
+    color:#000;
+    font-weight:750;
+    line-height:1.3;
+  }
+}
+
+/* Celulares muito estreitos */
+@media (max-width:390px){
+  .table-scroll td{
+    grid-template-columns:1fr;
+    gap:4px;
+  }
+  .table-scroll td::before{
+    color:var(--senai-red-variant);
+  }
+}
+
+/* Impressão limpa em A4 */
+@media print{
+  .brand-mark{
+    width:150px;
+    padding:8px 10px;
+  }
+  .table-scroll{
+    overflow:visible;
+    box-shadow:none;
+  }
+  .table-scroll table{
+    min-width:0;
+  }
+  .skip-link{
+    display:none !important;
+  }
+}
+"""
+soup.head.append(style)
+
+# Link de acessibilidade no início do body
+skip = soup.new_tag("a", href="#ementa-do-curso")
+skip["class"] = "skip-link"
+skip.string = "Ir para o conteúdo"
+soup.body.insert(0, skip)
+
+# Envolve tabelas e adiciona rótulos para visualização em cartões no celular
+for table in soup.find_all("table"):
+    if table.parent and "table-scroll" not in (table.parent.get("class") or []):
+        wrapper = soup.new_tag("div")
+        wrapper["class"] = "table-scroll"
+        table.wrap(wrapper)
+
+    headers = [th.get_text(" ", strip=True) for th in table.select("thead th")]
+    if not headers:
+        first_row = table.find("tr")
+        if first_row:
+            headers = [cell.get_text(" ", strip=True) for cell in first_row.find_all(["th", "td"])]
+    for row in table.select("tbody tr"):
+        cells = row.find_all("td", recursive=False)
+        for idx, cell in enumerate(cells):
+            label = headers[idx] if idx < len(headers) else f"Campo {idx + 1}"
+            cell["data-label"] = label
+
+# JS adicional: fecha menu no clique e destaca a seção ativa
+script = soup.new_tag("script")
+script.string = r"""
+document.addEventListener("DOMContentLoaded", () => {
+  const body = document.body;
+  const toc = document.getElementById("TOC");
+  const menu = document.querySelector(".mobile-menu");
+
+  if (menu) {
+    menu.setAttribute("aria-expanded", "false");
+    menu.addEventListener("click", () => {
+      const open = body.classList.toggle("nav-open");
+      menu.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  if (toc) {
+    toc.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 900) {
+          body.classList.remove("nav-open");
+          if (menu) menu.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+  }
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      body.classList.remove("nav-open");
+      if (menu) menu.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  const sections = [...document.querySelectorAll("h1[id], h2[id], h3[id]")];
+  const links = toc ? [...toc.querySelectorAll("a[href^='#']")] : [];
+  const map = new Map(links.map(link => [decodeURIComponent(link.hash.slice(1)), link]));
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!visible) return;
+      links.forEach(link => link.classList.remove("active"));
+      const active = map.get(visible.target.id);
+      if (active) active.classList.add("active");
+    }, {rootMargin:"-15% 0px -72% 0px", threshold:0});
+    sections.forEach(section => observer.observe(section));
+  }
+});
+"""
+soup.body.append(script)
+
+out_path.write_text(str(soup), encoding="utf-8")
+print(f"Arquivo criado: {out_path}")
+print(f"Tamanho: {out_path.stat().st_size/1024:.1f} KB")
